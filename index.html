@@ -503,11 +503,13 @@ const TEAMS = [
 // team = the team the driver STARTED the season with.
 // moves (optional) = team changes, e.g. moves: [{ round: 5, team: "Ferrari" }] means from round 5 onward they drive for Ferrari.
 // Points from each race go to the team the driver was with in THAT race. Add more entries to moves for further switches.
+// subs (optional) = one-race fill-ins, e.g. subs: [{ round: 7, team: "Mercedes" }] means they drove for Mercedes in round 7 ONLY.
+// Their normal team (and moves) are unchanged, and that race's points go to the team they subbed for.
 // leftAfter (optional) = the last round the driver took part in, e.g. leftAfter: 3. After that they are removed from the Drivers page and
 // their team's line-up, but their results, points and place in the standings (and their team's points) all stay.
 const DRIVERS = [
   { name: "Satoru Kurosawa", number: 13, team: "Cadillac", moves: [{ round: 2, team: "McLaren" }] }, // NL Savage
-  { name: "William Heston", number: 11, team: "Mercedes", moves: [{ round: 7, team: "Williams" }]   }, // Rakyesh
+  { name: "William Heston", number: 11, team: "Mercedes", moves: [{ round: 7, team: "Williams" }], subs: [{ round: 7, team: "Mercedes" }] }, // Rakyesh
   { name: "Illia Barinov", number: 16, team: "Red Bull", moves: [{ round: 7, team: "Ferrari" }]    }, // Tr0uble
   { name: "Bailey Dipalma", number: 3, team: "Mercedes" }, // Baileydipalma
   { name: "Ash Bartlam", number: 72, team: "Alpine" }, // D13SEL
@@ -750,7 +752,11 @@ const RACES = [
   });
   const roster = drivers.filter(d => !d.left);   // drivers still in the league (left drivers keep their results but aren't listed here)
   // which team a driver raced for in a given round
-  const teamAt = (d, round) => { let t = d.startTeam; d.moves.forEach(m => { if (m.round <= round) t = m.team; }); return t; };
+  const teamAt = (d, round) => {
+    const sub = (d.subs || []).find(x => x.round === round);   // a one-off fill-in beats their normal team for that round only
+    if (sub) return sub.team;
+    let t = d.startTeam; d.moves.forEach(m => { if (m.round <= round) t = m.team; }); return t;
+  };
   // the driver as they were in a given race (team, logo and colour of that race)
   const asOf = (d, race) => { const td = d && race._teams && race._teams.get(d.id); return td ? {...d, team: td.name, teamData: td} : d; };
   const driverMap = new Map(drivers.map(d => [norm(d.name), d]));
