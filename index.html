@@ -509,7 +509,7 @@ const TEAMS = [
 // their team's line-up, but their results, points and place in the standings (and their team's points) all stay.
 const DRIVERS = [
   { name: "Satoru Kurosawa", number: 13, team: "Cadillac", moves: [{ round: 2, team: "McLaren" }] }, // NL Savage
-  { name: "William Heston", number: 11, team: "Mercedes", moves: [{ round: 7, team: "Williams" }], subs: [{ round: 7, team: "Mercedes" }] }, // Rakyesh
+  { name: "William Heston", number: 11, team: "Mercedes", moves: [{ round: 7, team: "Williams" }], subs: [{ round: 7, team: "Mercedes" }, { round: 8, team: "Mercedes" }] }, // Rakyesh
   { name: "Illia Barinov", number: 16, team: "Red Bull", moves: [{ round: 7, team: "Ferrari" }]    }, // Tr0uble
   { name: "Bailey Dipalma", number: 3, team: "Mercedes" }, // Baileydipalma
   { name: "Ash Bartlam", number: 72, team: "Alpine" }, // D13SEL
@@ -574,7 +574,7 @@ const RACES = [
 
   { code: "BEL", name: "Belgium Grand Prix", circuit: "Spa-Franchorchamps", date: "2026-11-29", laps: 22,
      results: ["Rodrigo Casas", "Damien Civic", "Matteo Moretti", "Ash Bartlam", "Triselle Doue", "Santino Botti", "Roman Fernandez", "Joshua Storm", "Riley Kirkland", "Johnny El Tank", "Benjamin Walker", "Jaydee Ellenburg"], dnf: ["William Heston", "Tyler Savage"],
-     pole: "Rodrigo Casas", fastestLap: "Rodrigo Casas", times: ["41:49.922", "+6.683", "+7.201", "+7.219", "+11.141", "+11.654", "+17.265", "+34.600", "+43.728", "+56.728", "+1 LAP"] },
+     pole: "Rodrigo Casas", fastestLap: "Rodrigo Casas", times: ["41:49.922", "+6.683", "+7.201", "+7.219", "+11.141", "+11.654", "+14.233", "+17.265", "+34.600", "+43.728", "+56.728", "+1 LAP"] },
   
   // Upcoming rounds: add each date as "YYYY-MM-DD" (and laps if you like). They stay blacked out until you add results.
   { code: "AZE", name: "Azerbajian Grand Prix", circuit: "Baku", date: "2026-12-05" },
